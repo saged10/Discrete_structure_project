@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Discrete Structures Logic Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+<header><h1>Discrete Structures<span>Logic Calculator &amp; Proof Engine</span></h1><p>Build truth tables, test equivalences and read step-by-step proofs.</p></header>
+
+<div class="card bar"><b>Propositions</b><div class="seg" id="nSeg" role="group" aria-label="Number of propositions"></div><div id="chips"></div></div>
+
+<nav class="tabs"><button class="tab on" data-t="t1">Truth table builder</button><button class="tab" data-t="t2">Equivalence &amp; prover</button></nav>
+
+<section id="t1" class="card">
+  <div class="scroll" id="tt"></div>
+  <div class="row"><button class="btn" id="addCol">+ Add Column</button><button class="btn ghost" id="clrCols">Reset columns</button></div>
+  <div class="panel" id="builder" hidden>
+    <label for="bIn">New column expression</label>
+    <input class="ex" id="bIn" inputmode="none" autocomplete="off" spellcheck="false" placeholder="e.g. (p ∧ q) → ¬r">
+    <div class="kp" id="kp1"></div>
+    <div class="err" id="bErr" role="alert"></div>
+    <div class="row"><button class="btn" id="bOk">Add to table</button><button class="btn ghost" id="bCancel">Cancel</button></div>
+  </div>
+  <p class="hint">Precedence: ¬ first, then ∧, ⊕, ∨, →, ↔. Use parentheses to be explicit. Typing works too: ~ ! & | -&gt; &lt;-&gt; xor</p>
+</section>
+
+<section id="t2" hidden>
+  <div class="card">
+    <label for="lIn">Left expression</label>
+    <input class="ex" id="lIn" inputmode="none" autocomplete="off" spellcheck="false" placeholder="e.g. ¬(p ∧ q)">
+    <label for="rIn">Right expression</label>
+    <input class="ex" id="rIn" inputmode="none" autocomplete="off" spellcheck="false" placeholder="e.g. ¬p ∨ ¬q">
+    <div class="kp" id="kp2"></div>
+    <div class="row"><button class="btn" id="chk">Check equivalence</button><button class="btn ghost" id="clr2">Clear both</button></div>
+    <p class="hint">Try an example:</p><div class="ex-list" id="exs"></div>
+  </div>
+  <div id="out" aria-live="polite"></div>
+</section>
+</div>
+
+<script src="script.js"></script></body></html>
