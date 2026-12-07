@@ -294,8 +294,9 @@ function check(){
   else proof='<ol class="proof">'+seq.map((s,i)=>{
     const [n,f]=LAWS[s.law],fm=s.law==='expand'?f.replace(/x/g,s.x):f;
     return `<li><div class="e">${i?'≡ ':''}${esc(s.e)}${i===seq.length-1?' &nbsp;<span class="rv">right expression</span>':''}</div>
-    <div class="law">${s.rev?'<span class="rv">↺ read in reverse</span>':''}<b>${n}</b>${fm?` <i>${esc(fm)}</i>`:''}</div></li>`;}).join('')+'</ol><div class="qed">∎ Q.E.D.</div>';
+    <div class="law">${s.rev?'<span class="rv">↺ read in reverse</span>':''}<b>${n}</b>${fm?` <i>${esc(fm)}</i>`:''}</div></li>`;}).join('')+'</ol>';
   out.innerHTML=`<div class="ok"><div class="badge">✓</div><h3>Logically equivalent</h3>${head}<div class="law" style="color:#1A1A1A">Verified on all ${rs.length} truth-table rows.</div></div>
+  <div class="card"><h3>Full truth table: all ${rs.length} rows match</h3>${tbl(vs,rs,L,R)}</div>
   <div class="card"><h3>Step-by-step proof</h3>${proof}</div>`;
 }
 new MutationObserver(()=>{
